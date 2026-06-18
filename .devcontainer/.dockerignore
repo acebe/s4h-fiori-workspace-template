@@ -1,0 +1,13 @@
+.git
+.github
+node_modules
+dist
+coverage
+.ui5
+.env
+.env.*
+*.log
+.DS_Store
+apps/*/node_modules
+apps/*/dist
+apps/*/coverage

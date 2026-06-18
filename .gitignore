@@ -1,0 +1,36 @@
+# Node / UI5
+node_modules/
+dist/
+coverage/
+.ui5/
+
+# Application folders
+apps/*/node_modules/
+apps/*/dist/
+apps/*/coverage/
+apps/*/.ui5/
+
+# Environment and secrets
+.env
+.env.*
+*.local
+*.secret
+*.secrets
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# macOS
+.DS_Store
+
+# VS Code local overrides
+.vscode/*.local.json
+
+# Certificates and private material
+.devcontainer/certs/*.key
+.devcontainer/certs/*.p12
+.devcontainer/certs/*.pfx
+.devcontainer/certs/*private*

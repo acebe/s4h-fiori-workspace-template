@@ -1,0 +1,68 @@
+{
+  "name": "S/4HANA Cloud Fiori Development",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".",
+    "args": {
+      "UI5_CLI_VERSION": "^4",
+      "FIORI_GENERATOR_VERSION": "latest"
+    }
+  },
+  "remoteUser": "node",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [
+    8080,
+    35729,
+    3000
+  ],
+  "portsAttributes": {
+    "8080": {
+      "label": "Fiori/UI5 Preview",
+      "onAutoForward": "notify"
+    },
+    "35729": {
+      "label": "Live Reload",
+      "onAutoForward": "silent"
+    },
+    "3000": {
+      "label": "Alternative Preview",
+      "onAutoForward": "notify"
+    }
+  },
+  "containerEnv": {
+    "NPM_CONFIG_UPDATE_NOTIFIER": "false",
+    "NO_UPDATE_NOTIFIER": "true"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "SAPSE.sap-ux-fiori-tools-extension-pack",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "EditorConfig.EditorConfig",
+        "redhat.vscode-xml"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "files.eol": "\n",
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": true,
+        "eslint.validate": [
+          "javascript",
+          "typescript"
+        ],
+        "files.exclude": {
+          "**/node_modules": true,
+          "**/dist": true,
+          "**/.ui5": true
+        },
+        "search.exclude": {
+          "**/node_modules": true,
+          "**/dist": true,
+          "**/.ui5": true
+        },
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
